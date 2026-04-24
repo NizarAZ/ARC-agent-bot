@@ -1,0 +1,18 @@
+strategy:
+  sessions_per_week_min: 2
+  sessions_per_week_max: 4
+  actions_per_session_min: 2
+  actions_per_session_max: 4
+  required_weekly_actions:
+    - claim_faucet
+    - bridge_in
+    - swap_stables
+    - provide_liquidity
+    - wallet_transfer
+    - interact_contract
+  optional_actions:
+    deploy_contract: 1
+    swap_stables: 4
+    provide_liquidity: 3
+    wallet_transfer: 2
+    bridge_in: 2

@@ -1,0 +1,28 @@
+# Secrets
+.env
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Build/package artifacts
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Runtime output
+data/checkpoints.json
+data/sessions/*.json
+data/reports/*.log
+data/reports/*.csv
+data/tx_history/*.jsonl

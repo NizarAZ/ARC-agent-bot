@@ -1,0 +1,5 @@
+contracts:
+  sample_counter:
+    language: solidity
+    source: contracts/Counter.sol
+    deploy_on_start: false

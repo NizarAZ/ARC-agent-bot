@@ -1,0 +1,7 @@
+risk_limits:
+  max_actions_per_session: 7
+  min_seconds_between_txs: 10
+  max_daily_sessions: 0
+  stop_on_error: true
+  enforce_testnet_only: true
+  pause_file: data/pause.flag

@@ -1,0 +1,14 @@
+profiles:
+  - name: main
+    address: "${MAIN_WALLET_ADDRESS}"
+    private_key_env: MAIN_PRIVATE_KEY
+    enabled: true
+    networks: [arc_testnet]
+    strategies: [balanced, builder]
+
+  - name: secondary
+    address: "${SECONDARY_WALLET_ADDRESS}"
+    private_key_env: SECONDARY_PRIVATE_KEY
+    enabled: false
+    networks: [arc_testnet]
+    strategies: [balanced]

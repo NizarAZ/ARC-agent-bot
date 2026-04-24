@@ -1,0 +1,112 @@
+actions:
+  claim_faucet:
+    kind: faucet
+    allow_failure: true
+    faucet_url: https://faucet.circle.com
+    payload:
+      wallet: profile.address
+      network: network.name
+
+  wallet_transfer:
+    kind: tx
+    to: "0x3600000000000000000000000000000000000000"
+    abi_ref: erc20
+    function: transfer
+    arg_mapping:
+      - profile.address
+      - strategy.params.transfer_amount
+    value: "0"
+
+  send_gm:
+    kind: tx
+    allow_failure: true
+    to: "0x3600000000000000000000000000000000000000"
+    abi_ref: erc20
+    function: transfer
+    arg_mapping:
+      - profile.address
+      - strategy.params.gm_transfer_amount
+    value: "0"
+    delay_after_seconds: [0.2, 0.8]
+
+  mint_nft:
+    kind: tx
+    allow_failure: true
+    to: "0x9e05C6075f9E890fC515EF86091414C77036f8FA"
+    abi_ref: unitflow_nft
+    function: mintGenesis
+    arg_mapping: []
+    value: "0"
+    delay_after_seconds: [1.0, 2.5]
+
+  bridge_in:
+    kind: tx
+    to: "0x0077777d7EBA4688BDeF3E311b846F25870A19B9"
+    abi_ref: gateway_wallet
+    function: deposit
+    pre_txs:
+      - to: "0x3600000000000000000000000000000000000000"
+        abi_ref: erc20
+        function: approve
+        arg_mapping:
+          - "0x0077777d7EBA4688BDeF3E311b846F25870A19B9"
+          - strategy.params.bridge_amount
+    arg_mapping:
+      - "0x3600000000000000000000000000000000000000"
+      - strategy.params.bridge_amount
+
+  swap_stables:
+    kind: tx
+    to: "0x4AA8c7Ac458479d9A4FA5c1481e03061ac76824A"
+    abi_ref: uniswap_v2_router
+    function: swapExactUSDCForTokens
+    arg_mapping:
+      - strategy.params.swap_min_out
+      -
+        - "0x911b4000D3422F482F4062a913885f7b035382Df"
+        - "0x89B50855Aa3bE2F677cD6303Cec089B5F319D72a"
+      - profile.address
+      - computed.deadline
+    value: strategy.params.stable_swap_amount_wei
+    deadline_seconds: 1200
+    delay_after_seconds: [0.1, 0.3]
+
+  provide_liquidity:
+    kind: tx
+    to: "0x0ef57CC428c851e9a9b7cD97190EF3D3EFe4B631"
+    abi_ref: uniswap_v2_router
+    function: addLiquidityUSDC
+    pre_txs:
+      - to: "0x89B50855Aa3bE2F677cD6303Cec089B5F319D72a"
+        abi_ref: erc20
+        function: approve
+        arg_mapping:
+          - "0x0ef57CC428c851e9a9b7cD97190EF3D3EFe4B631"
+          - strategy.params.lp_token_amount
+    arg_mapping:
+      - "0x89B50855Aa3bE2F677cD6303Cec089B5F319D72a"
+      - strategy.params.lp_token_amount
+      - strategy.params.lp_token_amount_min
+      - strategy.params.lp_usdc_amount_min
+      - profile.address
+      - computed.deadline
+    value: strategy.params.lp_usdc_value_wei
+    deadline_seconds: 1800
+
+  deploy_contract:
+    kind: tx
+    allow_failure: true
+    to: "0x0000000000000000000000000000000000000000"
+    abi_ref: generic_router
+    function: deployCounter
+    arg_mapping:
+      - profile.address
+
+  interact_contract:
+    kind: tx
+    allow_failure: true
+    to: "0x0000000000000000000000000000000000000000"
+    abi_ref: generic_router
+    function: interactCounter
+    arg_mapping:
+      - profile.address

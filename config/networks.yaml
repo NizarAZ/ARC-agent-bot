@@ -1,0 +1,7 @@
+arc_testnet:
+  name: Arc Testnet
+  rpc_url: https://rpc.blockdaemon.testnet.arc.network
+  chain_id: 5042002
+  native_symbol: USDC
+  explorer_url: https://testnet.arcscan.app
+  faucet_url: https://faucet.circle.com

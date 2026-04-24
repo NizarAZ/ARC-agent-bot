@@ -1,0 +1,58 @@
+strategies:
+  balanced:
+    weight: 3
+    actions_per_session:
+      min: 7
+      max: 7
+    cooldown_seconds: 0
+    delay_jitter_seconds: [0.5, 2.0]
+    required_actions:
+      - claim_faucet
+      - bridge_in
+      - swap_stables
+      - provide_liquidity
+      - wallet_transfer
+      - send_gm
+      - mint_nft
+    action_weights:
+      claim_faucet: 2
+      bridge_in: 1
+      swap_stables: 4
+      provide_liquidity: 3
+      wallet_transfer: 2
+      send_gm: 1
+      mint_nft: 1
+      interact_contract: 0
+      deploy_contract: 0
+    params:
+      stable_swap_amount_wei: "1000000000000000"
+      bridge_amount: "500000"
+      swap_min_out: "1"
+      lp_token_amount: "500"
+      lp_token_amount_min: "1"
+      lp_usdc_amount_min: "1"
+      lp_usdc_value_wei: "500000000000000"
+      transfer_amount: "500000"
+      gm_transfer_amount: "1000"
+
+  builder:
+    weight: 1
+    actions_per_session:
+      min: 2
+      max: 3
+    cooldown_seconds: 0
+    delay_jitter_seconds: [0.2, 1.0]
+    required_actions:
+      - deploy_contract
+      - interact_contract
+    action_weights:
+      claim_faucet: 1
+      bridge_in: 1
+      deploy_contract: 3
+      interact_contract: 3
+      wallet_transfer: 1
+      send_gm: 1
+      mint_nft: 1
+    params:
+      transfer_amount: "250000"
+      gm_transfer_amount: "1000"
